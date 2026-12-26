@@ -8,4 +8,4 @@ const firebaseConfig = {
   measurementId: "G-YHDL0NXKHZ"
 };
 
-const ADMIN_UID = "COLE_SEU_UID_AQUI";
+const ADMIN_UID = "fUdA9RMS68e9vVTlO99rYvZznXm1";
