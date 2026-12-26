@@ -91,7 +91,6 @@ video::-webkit-media-controls-overlay-play-button,video::-webkit-media-controls-
 </header>
 <main><div id="msg" role="status">Carregando…</div><button id="bBack" type="button" style="margin-bottom:12px" hidden>← Voltar</button><div id="view"></div></main>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-storage-compat.js"></script>
 <script src="config.js"></script>
@@ -163,4 +162,6 @@ function social(v){
 function watch(v){
  if(v.cat===FORTE&&!v.ok){
   page='watch';msg();
-  view.replaceChildren(el('div',{className:'centro'},el('h2',{textContent:'🔞 Conteúdo sensível'}),el('p',{textContent:visitor?'Entre com sua conta para ver este vídeo.':'Este vídeo pode ter cenas impactantes. Pornografia, violência real grave e nada ilegal são permitidos no site.'.replace('e nada ilegal são permitidos','e conteúdo ilegal não são permitidos')}),visitor?'':el('button',{type:'button',className:'pri',textContent:'Tenho 18 anos ou mais
+  view.replaceChildren(el('div',{className:'centro'},el('h2',{
+
+  
