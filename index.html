@@ -86,7 +86,7 @@ video::-webkit-media-controls-overlay-play-button,video::-webkit-media-controls-
 </head>
 <body>
 <div id="abre" aria-hidden="true"><b>▶</b><span>VelvetHub</span></div>
-<div id="entrada" role="dialog" aria-label="Entrar"><h2>VelvetHub</h2><button type="button" class="pri" id="eConta">Criar conta ou entrar</button><button type="button" id="eVis">Entrar como visitante</button></div>
+<div id="entrada" role="dialog" aria-label="Entrar"><h2>VelvetHub</h2><button type="button" class="pri" id="eConta">Entrar com Google</button><button type="button" id="eVis">Entrar como visitante</button></div>
 <header>
 <h1 id="home" tabindex="0"><svg viewBox="0 0 48 48" aria-hidden="true"><defs><linearGradient id="cor" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ff2d7a"/><stop offset=".5" stop-color="#8b3dff"/><stop offset="1" stop-color="#00c2ff"/></linearGradient></defs><rect width="48" height="48" rx="14" fill="url(#cor)"/><path d="M19 14v20l16-10z" fill="#fff" stroke="#fff" stroke-width="3" stroke-linejoin="round"/></svg>VelvetHub</h1>
 <button id="bHome">Início</button><button class="pri" id="bUp">Enviar vídeo</button><button id="bMe">Meu perfil</button><button id="bCfg">Configurações</button>
@@ -100,7 +100,7 @@ video::-webkit-media-controls-overlay-play-button,video::-webkit-media-controls-
 <script src="config.js"></script>
 <script>
 const CATS=['Música','Jogos','Humor','Educação','Esportes','Vlogs','Outros','Conteúdo 🔞'],FORTE=CATS[CATS.length-1];
-let db,assets,uid,channels={},cat='Tudo',page='home',owner=false;
+let db,assets,uid,channels={},cat='Tudo',page='home',owner=false,auth,st;
 const $=s=>document.querySelector(s),view=$('#view'),msg=t=>$('#msg').textContent=t||'';
 const el=(t,p={},...k)=>{const e=Object.assign(document.createElement(t),p);e.append(...k);return e};
 const src=id=>id;
@@ -166,7 +166,7 @@ function social(v){
 function watch(v){
  if(v.cat===FORTE&&!v.ok){
   page='watch';msg();
-  view.replaceChildren(el('div',{className:'centro'},el('h2',{textContent:'🔞 Conteúdo sensível'}),el('p',{textContent:visitor?'Entre com sua conta para ver este vídeo.':'Este vídeo pode ter cenas impactantes. Pornografia, violência real grave e nada ilegal são permitidos no site.'.replace('e nada ilegal são permitidos','e conteúdo ilegal não são permitidos')}),visitor?'':el('button',{type:'button',className:'pri',textContent:'Tenho 18 anos ou mais',onclick:()=>watch({...v,ok:true})})));
+  view.replaceChildren(el('div',{className:'centro'},el('h2',{textContent:'🔞 Conteúdo sensível'}),el('p',{textContent:visitor?'Entre com sua conta para ver este vídeo.':'Este vídeo pode ter cenas impactantes. Pornografia, violência real grave e conteúdo ilegal não são permitidos no site.'}),visitor?'':el('button',{type:'button',className:'pri',textContent:'Tenho 18 anos ou mais',onclick:()=>watch({...v,ok:true})})));
   return scrollTo(0,0)
  }
  page='watch';msg();prefs.last=v.cat;try{localStorage.prefs=JSON.stringify(prefs)}catch{}
@@ -212,90 +212,4 @@ function editProfile(){
  const pv=el('img',{id:'faceImg',alt:'Foto do perfil',src:m.avatar?src(m.avatar):chibi,style:'justify-self:center'});
  a.onchange=()=>{if(a.files[0])pv.src=URL.createObjectURL(a.files[0])};
  if(channels[uid]){
-  const x=el('button',{type:'button',textContent:'Excluir conta',style:'margin-top:24px;color:#ff4d5e;border-color:#ff4d5e;font-weight:600'});
-  x.onclick=async()=>{
-   if(!x.dataset.ok){x.dataset.ok=1;x.textContent='Toque de novo: apaga tudo, sem volta';return}
-   x.disabled=true;msg('Excluindo…');
-   const c=mine(),ids=[c.avatar,...c.videos.flatMap(v=>[v.file,v.thumb])].filter(Boolean);
-   try{
-    let falhou=0;for(const id of ids)try{await assets.delete(id)}catch{falhou++}
-    await db.doc('channels/'+uid).delete();delete channels[uid];face();list();
-    msg(falhou?'Conta excluída, mas '+falhou+' arquivo(s) não puderam ser apagados.':'Conta excluída.')
-   }catch(e){x.disabled=false;msg('Não deu para excluir: '+e.message)}
-  };
-  queueMicrotask(()=>view.append(x))
- }
- form('Meu perfil',[pv,field('Nome do canal',n),field('Sobre o canal',b),field('Foto do perfil',a)],'Salvar',async()=>{
-  const d=mine();d.name=n.value;d.bio=b.value;if(a.files[0])d.avatar=await put(a.files[0]);await save(d);channels[uid]=d;profile();msg('Perfil salvo.')
- });
-}
-function config(){
- page='cfg';
- const t=el('select',{},...[['','Igual ao aparelho'],['light','Claro'],['dark','Escuro']].map(([v,x])=>el('option',{value:v,textContent:x})));t.value=prefs.theme||'';
- const a=el('input',{type:'checkbox',checked:prefs.auto!==false});
- const caixa=(k,txt)=>{const i=el('input',{type:'checkbox',checked:!!prefs[k]});return[i,el('label',{},el('span',{},i,txt))]};
- const [g,lg]=caixa('grande',' Letra maior'),[p,lp]=caixa('parado',' Desligar animações');
- const extra=(txt,fn)=>el('button',{type:'button',textContent:txt,style:'margin-top:12px;margin-right:8px',onclick:fn});
- queueMicrotask(()=>view.append(extra('Editar perfil',()=>visitor?visita():need(editProfile)()),extra('Limpar recomendações',()=>{delete prefs.last;try{localStorage.prefs=JSON.stringify(prefs)}catch{}msg('Recomendações limpas.')}),extra('Entrar como visitante',()=>{visitor=true;parar();$('#q').value='';cat='Tudo';list();msg('Você está como visitante. Recarregue a página para voltar à sua conta.')}),extra('Sair',()=>{prefs.saiu=true;try{localStorage.prefs=JSON.stringify(prefs)}catch{}firebase.auth().signOut().finally(()=>location.reload())})));
- form('Configurações',[field('Tema',t),el('label',{},el('span',{},a,' Reproduzir vídeos automaticamente')),lg,lp],'Salvar',async()=>{
-  prefs.grande=g.checked;prefs.parado=p.checked;
-  prefs.theme=t.value;prefs.auto=a.checked;theme();try{localStorage.prefs=JSON.stringify(prefs)}catch{}msg('Configurações salvas neste aparelho.')
- })
-}
-const chibi='data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect width="100" height="100" fill="#cdb4ff"/><circle cx="50" cy="52" r="36" fill="#3b2350"/><ellipse cx="50" cy="60" rx="28" ry="26" fill="#ffd9c2"/><path d="M20 56Q22 22 50 22T80 56Q64 52 56 36Q44 54 20 56" fill="#3b2350"/><g fill="#2a1638"><ellipse cx="39" cy="63" rx="5" ry="7"/><ellipse cx="61" cy="63" rx="5" ry="7"/></g><g fill="#fff"><circle cx="41" cy="60" r="2"/><circle cx="63" cy="60" r="2"/></g><g fill="#ff8fab"><circle cx="31" cy="72" r="4"/><circle cx="69" cy="72" r="4"/></g><path d="M45 74q5 5 10 0" fill="none" stroke="#2a1638" stroke-width="2.5" stroke-linecap="round"/></svg>');
-const faceImg=el('img',{id:'faceImg',alt:'Foto do perfil'}),faceName=el('span'),lapis=el('button',{type:'button',className:'lapis',innerHTML:'<svg viewBox="0 0 24 24" width="14" height="14" fill="#fff" aria-hidden="true"><path d="M3 17.25V21h3.75L17.8 9.94l-3.75-3.75zM20.7 7.04a1 1 0 0 0 0-1.41l-2.33-2.33a1 1 0 0 0-1.41 0l-1.83 1.83 3.75 3.75z"/></svg>',ariaLabel:'Editar perfil',onclick:()=>editProfile()}),faceBox=el('div',{id:'face'},faceImg,el('div',{className:'nome'},faceName,lapis));
-function face(){const c=channels[uid]||{};faceImg.src=c.avatar?src(c.avatar):chibi;faceName.textContent=arroba(c.name||'meucanal')}
-face();
-let visitor=false;
-const need=f=>()=>visitor?msg('Visitantes só assistem. Recarregue e entre com sua conta.'):uid?f():msg('Entre na sua conta e abra o site publicado para usar isto.');
-let loaded=false;
-function entra(n){
- const b=$('#eConta');if(!b)return;
- if(!loaded&&n<20){b.disabled=true;b.textContent='Conectando…';return setTimeout(()=>entra(n+1),500)}
- $('#entrada').remove();
- if(!loaded)return msg('Não consegui conectar sua conta. Confira se você está conectado e recarregue a página.');
- if(channels[uid]?.name){profile();msg('Você já tem conta. Para mudar os dados, toque no lápis.')}else{editProfile();msg('Crie sua conta: escolha o nome do canal e toque em Salvar.')}
-}
-$('#eConta').onclick=()=>{delete prefs.saiu;try{localStorage.prefs=JSON.stringify(prefs)}catch{}entra(0)};
-$('#eVis').onclick=()=>{visitor=true;$('#entrada').remove()};
-$('#bUp').onclick=need(upload);function visita(){
- page='me';msg();
- const foto=el('div',{innerHTML:'<svg viewBox="0 0 100 100" width="160" height="160" aria-hidden="true"><rect width="100" height="100" rx="24" fill="#8a8a8a"/><circle cx="50" cy="39" r="17" fill="#d6d6d6"/><path d="M18 85q4-25 32-25t32 25z" fill="#d6d6d6"/></svg>'});
- const b=el('button',{type:'button',className:'pri',textContent:'Criar conta',onclick:()=>{if(!loaded)return msg('Ainda conectando. Confira se você está conectado e tente de novo.');visitor=false;channels[uid]?.name?profile():editProfile()}});
- view.replaceChildren(el('div',{className:'centro'},foto,el('h2',{textContent:'Inscreva-se'}),el('p',{textContent:'Crie sua conta para postar vídeos, se inscrever em canais e aproveitar todo o conteúdo do VelvetHub.'}),b))
-}
-$('#bMe').onclick=()=>visitor?visita():need(profile)();$('#bCfg').onclick=config;
-$('#home').onclick=$('#bHome').onclick=()=>{msg();$('#q').value='';cat='Tudo';list()};$('#q').oninput=list;
-const icone=d=>'<svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="'+d+'"/></svg>';
-function player(v){
- v.controls=false;
- const bt=(nome,fn)=>el('button',{type:'button',ariaLabel:nome,onclick:fn}),toca=()=>v.paused?v.play().catch(()=>{}):v.pause();
- const p=bt('Tocar ou pausar',toca),s=bt('Som',()=>{v.muted=!v.muted}),r=el('input',{type:'range',min:0,max:1000,value:0,ariaLabel:'Posição do vídeo'}),t=el('span');
- const hora=x=>Math.floor(x/60)+':'+String(Math.floor(x%60)).padStart(2,'0');
- const pinta=()=>{p.innerHTML=icone(v.paused?'M8 5v14l11-7z':'M7 5h4v14H7zM13 5h4v14h-4z');s.innerHTML=icone(v.muted?'M3 9v6h4l5 5V4L7 9zm12 0 6 6m0-6-6 6':'M3 9v6h4l5 5V4L7 9zm12-2v10a5 5 0 0 0 0-10z');s.style.opacity=v.muted?.45:1;const d=v.duration||0;r.value=d?v.currentTime/d*1000:0;r.style.setProperty('--p',r.value/10+'%');t.textContent=hora(v.currentTime)+' / '+hora(d)};
- r.oninput=()=>{if(v.duration)v.currentTime=r.value/1000*v.duration};
- for(const n of['play','pause','timeupdate','loadedmetadata','volumechange'])v.addEventListener(n,pinta);
- v.onclick=toca;
- const barra=el('div',{className:'barra'},p,r,t,s),caixa=el('div',{className:'player'});
- const cheia=()=>{if(document.fullscreenElement)return document.exitFullscreen();if(caixa.classList.contains('cheio'))return caixa.classList.remove('cheio');const simula=()=>caixa.classList.add('cheio');document.fullscreenEnabled?caixa.requestFullscreen().catch(simula):simula()};
- barra.append(el('button',{type:'button',ariaLabel:'Tela cheia',innerHTML:icone('M4 4h6v2H6v4H4zm10 0h6v6h-2V6h-4zM4 14h2v4h4v2H4zm14 0h2v6h-6v-2h4z'),onclick:cheia}));
- v.replaceWith(caixa);caixa.append(v,barra);pinta()
-}
-new MutationObserver(()=>{const v=view.querySelector(':scope>video.big');if(v)player(v)}).observe(view,{childList:true});
-document.addEventListener('touchstart',()=>{},{passive:true});
-$('#bBack').onclick=()=>{msg();page==='me'&&view.querySelector('form')?profile():list()};
-new MutationObserver(()=>{$('#bBack').hidden=page==='home';for(const[id,p]of[['#bHome','home'],['#bUp','up'],['#bMe','me'],['#bCfg','cfg']])$(id).classList.toggle('atual',page===p)}).observe(view,{childList:true});
-(async()=>{
- list();
- firebase.initializeApp(firebaseConfig);
- const auth=firebase.auth(),st=firebase.storage();
- db=firebase.firestore();
- assets={upload:async f=>{const r=st.ref('u/'+uid+'/'+Date.now()+'-'+f.name);await r.put(f);return{id:await r.getDownloadURL()}},delete:u=>st.refFromURL(u).delete()};
- await new Promise(ok=>{const fim=auth.onAuthStateChanged(u=>{fim();uid=u?.uid;owner=uid===ADMIN_UID;ok()})});
- $('#eConta').textContent=uid?'Criar conta ou entrar':'Entrar com Google';
- $('#eConta').onclick=async()=>{try{if(!uid){const r=await auth.signInWithPopup(new firebase.auth.GoogleAuthProvider());uid=r.user.uid;owner=uid===ADMIN_UID}delete prefs.saiu;localStorage.prefs=JSON.stringify(prefs);entra(0)}catch(e){msg('Login falhou: '+e.message)}};
- db.collection('channels').onSnapshot(s=>{channels={};s.docs.forEach(x=>channels[x.id]=x.data());loaded=true;msg();face();if(page==='home')list();abreLink();if(!prefs.saiu&&channels[uid]?.name)$('#entrada')?.remove()},()=>msg('Erro ao carregar os vídeos.'))
-})();
-</script>
-</body>
-</html>
+  const x=el('button',{type:'button',textContent:'Excluir conta',style:'
