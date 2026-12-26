@@ -1,0 +1,301 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Passa Aí – vídeos</title>
+<meta name="claude:search" content="Site de compartilhamento de vídeos em português, com envio de vídeos e miniaturas, busca, categorias, tags, perfil personalizável e configurações.">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f3f7f6;--card:#fff;--ink:#102a2c;--mute:#557072;--line:#cfdedc;--acc:#f5a300;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0c1d1f;--card:#142b2e;--ink:#e6f1ef;--mute:#98b3b3;--line:#294649;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#0c1d1f;--card:#142b2e;--ink:#e6f1ef;--mute:#98b3b3;--line:#294649;color-scheme:dark}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 "Bricolage Grotesque",system-ui,sans-serif}
+header,main{max-width:1100px;margin:auto;padding:12px 16px}
+header{display:flex;flex-wrap:wrap;gap:8px}h1{margin:0;font-size:26px;font-weight:800;margin-right:auto;cursor:pointer}
+input,select,textarea,button{font:inherit;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:9px 12px;max-width:100%}
+button{cursor:pointer}.pri{background:var(--acc);border-color:var(--acc);color:#1d1400;font-weight:600}
+#q{width:100%}
+.row{display:flex;gap:8px;overflow-x:auto;padding-bottom:12px}.row button{white-space:nowrap}.on{background:var(--ink);color:var(--bg)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:20px}
+.v{cursor:pointer;text-align:left;border:0;background:none;padding:0}
+.th{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:10px;background:#000;display:block;pointer-events:none}
+.v b{display:block;margin-top:6px}.m{color:var(--mute);font-size:13px}
+form{display:grid;gap:12px;max-width:520px}label{display:grid;gap:4px}
+video.big{width:100%;max-height:70vh;background:#000;border-radius:10px}
+.av{width:56px;height:56px;border-radius:50%;object-fit:cover;background:var(--acc)}
+#msg{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:9;padding:12px;border-radius:8px;background:var(--ink);color:var(--bg)}#msg:empty{display:none}
+body{min-height:100vh;background:radial-gradient(circle at 10% 10%,#2bc4b866,transparent 45%),radial-gradient(circle at 90% 30%,#f5a30055,transparent 45%),radial-gradient(circle at 40% 90%,#7c5cff55,transparent 50%),var(--bg);background-attachment:fixed}
+header{position:sticky;top:calc(env(safe-area-inset-top,0px) + 8px);z-index:5;border-radius:22px}
+header,form,.v{background:color-mix(in srgb,var(--card) 55%,transparent);-webkit-backdrop-filter:blur(18px) saturate(1.5);backdrop-filter:blur(18px) saturate(1.5);border:1px solid color-mix(in srgb,var(--ink) 14%,transparent);box-shadow:0 8px 30px #0002}
+input,select,textarea,button{border-radius:999px;background-color:color-mix(in srgb,var(--card) 65%,transparent)}
+textarea{border-radius:16px}
+.pri{background:var(--acc)}.on{background:var(--ink)}
+form{padding:18px;border-radius:22px}
+.v{padding:8px 8px 12px;border-radius:20px}.th{border-radius:14px}
+button:focus-visible{outline:3px solid var(--acc)}
+:root:root{--bg:#000;--card:#111;--ink:#fff;--mute:#aaa;--line:#333;--acc:#fff;color-scheme:dark}
+:root:root[data-theme=light]{--bg:#fff;--card:#fff;--ink:#000;--mute:#555;--line:#ccc;--acc:#000;color-scheme:light}
+body{background:radial-gradient(circle at 10% 10%,color-mix(in srgb,var(--ink) 16%,transparent),transparent 45%),radial-gradient(circle at 90% 70%,color-mix(in srgb,var(--ink) 10%,transparent),transparent 50%),var(--bg);background-attachment:fixed}
+.pri{color:var(--bg)}
+#home{flex-basis:100%;display:flex;align-items:center;justify-content:center;gap:12px;font-size:clamp(34px,10vw,48px);letter-spacing:-.02em;padding:4px 0}
+#home svg{width:1.15em;height:1.15em;flex:none}
+header{justify-content:center}header{position:static}
+form,label{grid-template-columns:minmax(0,1fr)}form{width:100%}
+form input:not([type=checkbox]),form select,form textarea{width:100%;min-width:0}
+input[type=file]{border-radius:16px;overflow:hidden}textarea{min-height:90px;resize:vertical}
+#face{margin:8px 0;max-width:520px;display:flex;flex-direction:column;align-items:center;gap:6px;border:0;background:none;font-weight:600;font-size:18px}
+#faceImg{width:min(220px,65vw);height:auto;aspect-ratio:1;border-radius:36px;outline:2px solid #fff;outline-offset:8px;margin:12px;padding:0!important;object-fit:cover;}
+button{transition:transform .12s,background-color .12s,color .12s}
+button:active:not(:disabled),button.apertado{background:var(--ink)!important;color:var(--bg)!important;transform:scale(.94)}
+button.on:active,button.pri:active:not(:disabled){background:var(--bg)!important;color:var(--ink)!important}
+@media(prefers-reduced-motion:reduce){button{transition:none}}
+#bHome,#bUp,#bMe,#bCfg,.on{position:relative;overflow:hidden}
+.atual::after,.on::after{content:'';position:absolute;top:0;bottom:0;left:-60%;width:50%;background:linear-gradient(90deg,transparent,#8b8b8bcc,transparent);filter:blur(4px);pointer-events:none;animation:passa 1.8s ease-in-out infinite}
+@keyframes passa{to{left:120%}}
+@media(prefers-reduced-motion:reduce){.atual::after,.on::after{animation:none;display:none}}
+.atual{outline:2px solid var(--ink)}
+.row button{flex:none;min-height:44px;padding:9px 18px;font-size:16px}
+.canal{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.canal button{margin-left:auto;font-weight:600}
+.centro{text-align:center}#face{margin-inline:auto}.nome{display:flex;align-items:center;gap:8px}
+.lapis{width:30px;height:30px;padding:0;display:grid;place-items:center;background:#000;border-color:#fff6;flex:none}
+#abre{position:fixed;inset:0;z-index:20;background:var(--bg);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;font-size:42px;font-weight:800;pointer-events:none;animation:some .5s 1.6s forwards}
+#abre b{width:96px;height:96px;border-radius:28px;display:grid;place-items:center;color:#fff;background:linear-gradient(135deg,#ff2d7a,#8b3dff,#00c2ff);animation:pula .9s cubic-bezier(.2,1.6,.4,1) both}
+#abre span{animation:sobe .7s .5s both}
+@keyframes pula{from{transform:scale(0) rotate(-90deg)}}
+@keyframes sobe{from{opacity:0;transform:translateY(20px);filter:blur(8px)}}
+@keyframes some{to{opacity:0;visibility:hidden}}
+@media(prefers-reduced-motion:reduce){#abre{display:none}}
+#entrada{position:fixed;inset:0;z-index:19;background:var(--bg);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:24px}
+#entrada h2{font-size:42px;margin:0 0 12px}#entrada button{width:min(320px,100%);min-height:52px;font-weight:600}
+.grande body{font-size:19px}.parado *,.parado *::after{animation:none!important;transition:none!important}.parado #abre,.parado .atual::after,.parado .on::after{display:none}
+form input[type=file]{padding:0;border:0;background:none;border-radius:0;font-size:13px;color:var(--mute);cursor:pointer}
+input[type=file]::file-selector-button{display:block;width:100%;margin:0 0 10px;padding:12px;border:1px solid var(--line);border-radius:999px;background:var(--card);color:var(--ink);font:inherit;font-size:15px;font-weight:600;cursor:pointer}
+input[type=file]:active::file-selector-button{filter:invert(1)}
+video::-webkit-media-controls-overlay-play-button,video::-webkit-media-controls-start-playback-button{display:none!important;-webkit-appearance:none}
+.player{position:relative;background:#000;border-radius:18px;overflow:hidden}.player video.big{display:block;border-radius:0}
+.barra{display:flex;align-items:center;gap:8px;padding:8px;color:#fff;background:#111;font-size:12px;white-space:nowrap}
+.barra button{width:36px;height:36px;flex:none;padding:0;display:grid;place-items:center;background:#222;color:#fff;border-color:#fff3}
+.barra input{flex:1;min-width:0;appearance:none;-webkit-appearance:none;height:5px;padding:0;border:0;background:linear-gradient(90deg,#fff var(--p,0%),#555 var(--p,0%))}
+.barra input::-webkit-slider-thumb{-webkit-appearance:none;width:14px;height:14px;border-radius:50%;background:#fff}
+.v{position:relative}.v>b,.v>.m:not(.info){padding-right:120px;overflow-wrap:anywhere}.info{position:absolute;right:14px;bottom:14px;display:flex;gap:10px;font-size:14px}
+.forte .th{filter:blur(22px)}.forte{overflow:hidden}
+.player.cheio,.player:fullscreen{position:fixed;inset:0;z-index:30;display:flex;flex-direction:column;border-radius:0;padding:env(safe-area-inset-top,0px) 0 env(safe-area-inset-bottom,0px)}
+.player.cheio video.big,.player:fullscreen video.big{flex:1;min-height:0;max-height:none;object-fit:contain}
+</style>
+</head>
+<body>
+<div id="abre" aria-hidden="true"><b>▶</b><span>VelvetHub</span></div>
+<div id="entrada" role="dialog" aria-label="Entrar"><h2>VelvetHub</h2><button type="button" class="pri" id="eConta">Criar conta ou entrar</button><button type="button" id="eVis">Entrar como visitante</button></div>
+<header>
+<h1 id="home" tabindex="0"><svg viewBox="0 0 48 48" aria-hidden="true"><defs><linearGradient id="cor" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ff2d7a"/><stop offset=".5" stop-color="#8b3dff"/><stop offset="1" stop-color="#00c2ff"/></linearGradient></defs><rect width="48" height="48" rx="14" fill="url(#cor)"/><path d="M19 14v20l16-10z" fill="#fff" stroke="#fff" stroke-width="3" stroke-linejoin="round"/></svg>VelvetHub</h1>
+<button id="bHome">Início</button><button class="pri" id="bUp">Enviar vídeo</button><button id="bMe">Meu perfil</button><button id="bCfg">Configurações</button>
+<input id="q" type="search" placeholder="Buscar por título, tag ou canal" aria-label="Buscar">
+</header>
+<main><div id="msg" role="status">Carregando…</div><button id="bBack" type="button" style="margin-bottom:12px" hidden>← Voltar</button><div id="view"></div></main>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-storage-compat.js"></script>
+<script src="config.js"></script>
+<script>
+const CATS=['Música','Jogos','Humor','Educação','Esportes','Vlogs','Outros','Conteúdo 🔞'],FORTE=CATS[CATS.length-1];
+let db,assets,uid,channels={},cat='Tudo',page='home',owner=false;
+const $=s=>document.querySelector(s),view=$('#view'),msg=t=>$('#msg').textContent=t||'';
+const el=(t,p={},...k)=>{const e=Object.assign(document.createElement(t),p);e.append(...k);return e};
+const src=id=>id;
+const arroba=n=>'@'+(n||'semnome').replace(/^@+/,'');
+const prefs=(()=>{try{return JSON.parse(localStorage.prefs)||{}}catch{return{}}})();
+function theme(){const r=document.documentElement.classList;r.toggle('grande',!!prefs.grande);r.toggle('parado',!!prefs.parado);prefs.theme?document.documentElement.dataset.theme=prefs.theme:delete document.documentElement.dataset.theme}
+theme();
+const mine=()=>JSON.parse(JSON.stringify(channels[uid]||{name:'',bio:'',avatar:'',videos:[]}));
+const all=()=>Object.entries(channels).flatMap(([u,c])=>(c.videos||[]).map(v=>({...v,u,c}))).sort((a,b)=>b.at-a.at);
+const save=d=>db.doc('channels/'+uid).set(d);
+let tocando=null;
+function parar(){if(!tocando)return;tocando.p.pause();tocando.p.replaceWith(tocando.atual);tocando=null}
+for(const n of['touchstart','touchmove'])document.addEventListener(n,e=>{const t=e.touches[0];document.elementFromPoint(t.clientX,t.clientY)?.closest('.v')?.previa?.()},{passive:true});
+function card(v){
+ const t=v.thumb?el('img',{src:src(v.thumb),alt:''}):!v.file?el('div'):el('video',{src:src(v.file)+'#t=0.5',preload:'metadata',muted:true,playsInline:true});
+ t.className='th';
+ const b=el('button',{className:'v',onclick:()=>{parar();watch(v)}},t,el('b',{textContent:v.title}),el('span',{className:'m',textContent:arroba(v.c.name)+', '+v.cat}));
+ const cs=Object.values(channels),vis=cs.filter(c=>c.views?.includes(v.id)).length,sim=cs.filter(c=>c.likes?.[v.id]===1).length,tot=sim+cs.filter(c=>c.likes?.[v.id]===-1).length;
+ b.append(el('span',{className:'info m'},el('span',{textContent:'👁 '+vis}),el('span',{textContent:'👍 '+(tot?Math.round(sim/tot*100)+'%':'–')})));
+ if(v.cat===FORTE)b.classList.add('forte');
+ if(v.file&&v.cat!==FORTE){
+  b.previa=()=>{if(prefs.auto===false||tocando?.b===b)return;parar();const p=el('video',{className:'th',src:src(v.file),muted:true,loop:true,playsInline:true});const atual=b.firstChild;atual.replaceWith(p);p.play().catch(()=>{});tocando={b,p,atual}};
+  b.onpointerenter=b.previa;b.onpointerleave=e=>{if(e.pointerType==='mouse')parar()}
+ }
+ return b
+}
+function list(){
+ const q=$('#q').value.trim().toLowerCase();
+ const found=all().filter(v=>(cat==='Tudo'||v.cat===cat)&&[v.title,v.c.name,...v.tags].join(' ').toLowerCase().includes(q));
+ const chips=el('div',{className:'row'},...['Tudo',...CATS].map(c=>el('button',{textContent:c,className:c===cat?'on':'',onclick:()=>{cat=c;list()}})));
+ page='home';
+ if(!q&&cat==='Tudo'&&prefs.last)found.sort((a,b)=>(b.cat===prefs.last)-(a.cat===prefs.last));
+ view.replaceChildren(chips,el('h2',{textContent:q||cat!=='Tudo'?'Resultados':'Recomendados pra você'}),found.length?el('div',{className:'grid'},...found.map(card)):el('p',{textContent:q||cat!=='Tudo'?'Nada encontrado. Tente outra busca ou categoria.':'Ainda não há vídeos. Toque em “Enviar vídeo” para postar o primeiro.'}))
+}
+function subBtn(u){
+ const b=el('button',{type:'button'});
+ const paint=()=>{const meu=!visitor&&u===uid,on=!visitor&&(channels[uid]?.subs||[]).includes(u);b.textContent=meu?'Seu canal':on?'Inscrito':'Inscreva-se';b.className=on||meu?'':'pri'};
+ b.onclick=async()=>{if(!uid||visitor)return msg('Entre com sua conta para se inscrever.');if(u===uid){msg();profile();return scrollTo(0,0)}b.disabled=true;const m=mine(),s=m.subs||[];m.subs=s.includes(u)?s.filter(x=>x!==u):[...s,u];try{await save(m);channels[uid]=m;msg()}catch(x){msg('Não deu para salvar a inscrição: '+x.message)}b.disabled=false;paint()};
+ paint();return b
+}
+let fila=Promise.resolve(),linkAberto=false;
+function muda(fn){return fila=fila.then(async()=>{const m=mine();fn(m);await save(m);channels[uid]=m}).catch(e=>msg('Não deu para salvar: '+e.message))}
+function abreLink(){if(linkAberto)return;linkAberto=true;const v=all().find(x=>'#v-'+x.id===location.hash);if(v)watch(v)}
+function social(v){
+ const box=el('div'),barra=el('div',{className:'row'}),desc=el('p',{hidden:true,textContent:v.desc||'Sem descrição.'}),lista=el('div'),titulo=el('h3');
+ const pode=()=>uid&&loaded&&!visitor||(msg('Entre com sua conta para interagir.'),false);
+ const bt=(txt,fn)=>el('button',{type:'button',textContent:txt,onclick:fn});
+ const pinta=()=>{
+  const cs=Object.entries(channels),vis=cs.filter(([,c])=>c.views?.includes(v.id)).length,meu=visitor?0:channels[uid]?.likes?.[v.id];
+  const voto=(n,ico)=>{const b=bt(ico+' '+cs.filter(([,c])=>c.likes?.[v.id]===n).length,async()=>{if(!pode())return;await muda(m=>{m.likes={...m.likes};m.likes[v.id]===n?delete m.likes[v.id]:m.likes[v.id]=n});pinta()});b.ariaLabel=n>0?'Curtir':'Descurtir';if(meu===n)b.className='on';return b};
+  barra.replaceChildren(voto(1,'👍'),voto(-1,'👎'),bt('Compartilhar',async()=>{const u=location.origin+location.pathname+'#v-'+v.id;try{await navigator.clipboard.writeText(u);msg('Link copiado.')}catch{msg(u)}}),bt('Descrição',()=>{desc.hidden=!desc.hidden}));
+  const coms=cs.flatMap(([u,c])=>(c.comments||[]).filter(k=>k.v===v.id).map(k=>({...k,u,nome:c.name}))).sort((a,b)=>b.at-a.at);
+  box.firstChild.textContent=vis+(vis===1?' visualização':' visualizações');titulo.textContent='Comentários ('+coms.length+')';
+  lista.replaceChildren(...coms.map(k=>{const p=el('p',{},el('b',{textContent:arroba(k.nome)+' '}),k.t);if(!visitor&&k.u===uid)p.append(' ',bt('Apagar',async()=>{await muda(m=>{m.comments=m.comments.filter(x=>x.at!==k.at)});pinta()}));return p}))
+ };
+ const campo=el('input',{placeholder:'Escreva um comentário',maxLength:300,ariaLabel:'Comentário',style:'flex:1;min-width:0'});
+ const enviar=bt('Enviar',async()=>{const t=campo.value.trim();if(!t||!pode())return;enviar.disabled=true;await muda(m=>{m.comments=[...(m.comments||[]),{v:v.id,t,at:Date.now()}].slice(-200)});campo.value='';enviar.disabled=false;pinta()});
+ box.append(el('p',{className:'m'}),barra,desc,titulo,el('div',{className:'row'},campo,enviar),lista);
+ pinta();
+ if(uid&&loaded&&!visitor&&!channels[uid]?.views?.includes(v.id))muda(m=>{m.views=[...(m.views||[]),v.id].slice(-1000)}).then(pinta);
+ return box
+}
+function watch(v){
+ if(v.cat===FORTE&&!v.ok){
+  page='watch';msg();
+  view.replaceChildren(el('div',{className:'centro'},el('h2',{textContent:'🔞 Conteúdo sensível'}),el('p',{textContent:visitor?'Entre com sua conta para ver este vídeo.':'Este vídeo pode ter cenas impactantes. Pornografia, violência real grave e nada ilegal são permitidos no site.'.replace('e nada ilegal são permitidos','e conteúdo ilegal não são permitidos')}),visitor?'':el('button',{type:'button',className:'pri',textContent:'Tenho 18 anos ou mais',onclick:()=>watch({...v,ok:true})})));
+  return scrollTo(0,0)
+ }
+ page='watch';msg();prefs.last=v.cat;try{localStorage.prefs=JSON.stringify(prefs)}catch{}
+ const av=v.c.avatar?el('img',{className:'av',src:src(v.c.avatar),alt:''}):el('div',{className:'av'});
+ view.replaceChildren(v.file?el('video',{className:'big',src:src(v.file),controls:true,autoplay:prefs.auto!==false,preload:'auto',...(v.thumb?{poster:src(v.thumb)}:{}),onloadeddata:e=>{const m=e.target;if(prefs.auto!==false&&m.paused)m.play().catch(()=>{m.muted=true;m.play().catch(()=>{})})},playsInline:true}):el('a',{href:/^https:\/\//.test(v.link)?v.link:'#',target:'_blank',rel:'noopener',textContent:'Assistir no YouTube',style:'color:inherit;font-weight:600;font-size:18px'}),
+ el('h2',{textContent:v.title}),social(v),el('div',{className:'canal'},av,el('b',{textContent:arroba(v.c.name)}),subBtn(v.u)),el('p',{className:'m',textContent:v.c.bio||''}),
+ el('div',{className:'row'},...v.tags.map(t=>el('button',{textContent:'#'+t,onclick:()=>{$('#q').value=t;cat='Tudo';list()}}))));
+ if(!visitor&&(v.u===uid||owner))view.append(el('button',{textContent:'Excluir vídeo',onclick:async e=>{
+  if(e.target.textContent==='Excluir vídeo'){e.target.textContent='Toque de novo para excluir';return}
+  try{const d=JSON.parse(JSON.stringify(channels[v.u]));d.videos=d.videos.filter(x=>x.id!==v.id);await db.doc('channels/'+v.u).set(d);channels[v.u]=d;list()}catch(x){msg('Não deu para excluir: '+x.message)}
+ }}));
+ scrollTo(0,0)
+}
+const field=(l,i)=>el('label',{},l,i);
+function form(title,fields,btn,run){
+ msg();
+ const b=el('button',{type:'button',className:'pri',textContent:btn});
+ b.onclick=async()=>{const bad=[...f.querySelectorAll('input,textarea')].find(i=>!i.checkValidity());if(bad){msg('Falta preencher: '+bad.parentElement.firstChild.textContent);bad.focus();return}b.disabled=true;try{await run()}catch(x){msg('Não deu certo: '+x.message+(x.code?' ('+x.code+')':''))}b.disabled=false};
+ const f=el('form',{onsubmit:e=>e.preventDefault()},...fields,b);
+ view.replaceChildren(el('h2',{textContent:title}),f)
+}
+const file=a=>el('input',{type:'file',accept:a});
+async function put(f){if(!assets)throw Error('seu acesso não permite enviar arquivos.');if(f.size>100*1048576)throw Error('o arquivo tem '+Math.ceil(f.size/1048576)+' MB e o limite é 100 MB.');return(await assets.upload(f)).id}
+function upload(){
+ page='up';
+ const vf=file('video/*'),tf=file('image/*'),t=el('input',{required:true,maxLength:100}),d=el('textarea',{maxLength:1000}),c=el('select',{},...CATS.map(x=>el('option',{textContent:x}))),g=el('input',{placeholder:'ex.: futebol, gols'});
+ const l=el('input',{type:'url',placeholder:'https://youtu.be/...'});
+ form('Enviar vídeo',[field('Vídeo (até 100 MB)',vf),field('Ou cole um link do YouTube',l),field('Miniatura (opcional)',tf),field('Título',t),field('Descrição',d),field('Categoria',c),field('Tags, separadas por vírgula',g)],'Publicar',async()=>{
+  const link=l.value.trim();
+  if(!vf.files[0]&&!/^https:\/\/(www\.|m\.)?(youtube\.com|youtu\.be)\//.test(link))throw Error('escolha um vídeo ou cole um link do YouTube que comece com https://');
+  msg('Enviando, aguarde…');
+  const v={id:Date.now().toString(36),at:Date.now(),title:t.value,desc:d.value,cat:c.value,tags:g.value.split(',').map(x=>x.trim()).filter(Boolean).slice(0,8),file:vf.files[0]?await put(vf.files[0]):'',link,thumb:tf.files[0]?await put(tf.files[0]):''};
+  const m=mine();m.videos.push(v);await save(m);channels[uid]=m;list();msg('Publicado.')
+ })
+}
+function profile(){
+ page='me';msg();face();
+ const own=all().filter(v=>v.u===uid),subs=Object.values(channels).filter(c=>(c.subs||[]).includes(uid)).length;
+ view.replaceChildren(faceBox,el('p',{className:'centro',textContent:channels[uid]?.bio||''}),el('p',{className:'centro m',textContent:subs+(subs===1?' inscrito':' inscritos')+', '+own.length+(own.length===1?' vídeo':' vídeos')}),own.length?el('div',{className:'grid'},...own.map(card)):el('p',{className:'centro',textContent:'Nenhum vídeo ainda.'}))
+}
+function editProfile(){
+ page='me';const m=mine(),n=el('input',{value:m.name,required:true,maxLength:40}),b=el('textarea',{value:m.bio,maxLength:300}),a=file('image/*');
+ const pv=el('img',{id:'faceImg',alt:'Foto do perfil',src:m.avatar?src(m.avatar):chibi,style:'justify-self:center'});
+ a.onchange=()=>{if(a.files[0])pv.src=URL.createObjectURL(a.files[0])};
+ if(channels[uid]){
+  const x=el('button',{type:'button',textContent:'Excluir conta',style:'margin-top:24px;color:#ff4d5e;border-color:#ff4d5e;font-weight:600'});
+  x.onclick=async()=>{
+   if(!x.dataset.ok){x.dataset.ok=1;x.textContent='Toque de novo: apaga tudo, sem volta';return}
+   x.disabled=true;msg('Excluindo…');
+   const c=mine(),ids=[c.avatar,...c.videos.flatMap(v=>[v.file,v.thumb])].filter(Boolean);
+   try{
+    let falhou=0;for(const id of ids)try{await assets.delete(id)}catch{falhou++}
+    await db.doc('channels/'+uid).delete();delete channels[uid];face();list();
+    msg(falhou?'Conta excluída, mas '+falhou+' arquivo(s) não puderam ser apagados.':'Conta excluída.')
+   }catch(e){x.disabled=false;msg('Não deu para excluir: '+e.message)}
+  };
+  queueMicrotask(()=>view.append(x))
+ }
+ form('Meu perfil',[pv,field('Nome do canal',n),field('Sobre o canal',b),field('Foto do perfil',a)],'Salvar',async()=>{
+  const d=mine();d.name=n.value;d.bio=b.value;if(a.files[0])d.avatar=await put(a.files[0]);await save(d);channels[uid]=d;profile();msg('Perfil salvo.')
+ });
+}
+function config(){
+ page='cfg';
+ const t=el('select',{},...[['','Igual ao aparelho'],['light','Claro'],['dark','Escuro']].map(([v,x])=>el('option',{value:v,textContent:x})));t.value=prefs.theme||'';
+ const a=el('input',{type:'checkbox',checked:prefs.auto!==false});
+ const caixa=(k,txt)=>{const i=el('input',{type:'checkbox',checked:!!prefs[k]});return[i,el('label',{},el('span',{},i,txt))]};
+ const [g,lg]=caixa('grande',' Letra maior'),[p,lp]=caixa('parado',' Desligar animações');
+ const extra=(txt,fn)=>el('button',{type:'button',textContent:txt,style:'margin-top:12px;margin-right:8px',onclick:fn});
+ queueMicrotask(()=>view.append(extra('Editar perfil',()=>visitor?visita():need(editProfile)()),extra('Limpar recomendações',()=>{delete prefs.last;try{localStorage.prefs=JSON.stringify(prefs)}catch{}msg('Recomendações limpas.')}),extra('Entrar como visitante',()=>{visitor=true;parar();$('#q').value='';cat='Tudo';list();msg('Você está como visitante. Recarregue a página para voltar à sua conta.')}),extra('Sair',()=>{prefs.saiu=true;try{localStorage.prefs=JSON.stringify(prefs)}catch{}firebase.auth().signOut().finally(()=>location.reload())})));
+ form('Configurações',[field('Tema',t),el('label',{},el('span',{},a,' Reproduzir vídeos automaticamente')),lg,lp],'Salvar',async()=>{
+  prefs.grande=g.checked;prefs.parado=p.checked;
+  prefs.theme=t.value;prefs.auto=a.checked;theme();try{localStorage.prefs=JSON.stringify(prefs)}catch{}msg('Configurações salvas neste aparelho.')
+ })
+}
+const chibi='data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect width="100" height="100" fill="#cdb4ff"/><circle cx="50" cy="52" r="36" fill="#3b2350"/><ellipse cx="50" cy="60" rx="28" ry="26" fill="#ffd9c2"/><path d="M20 56Q22 22 50 22T80 56Q64 52 56 36Q44 54 20 56" fill="#3b2350"/><g fill="#2a1638"><ellipse cx="39" cy="63" rx="5" ry="7"/><ellipse cx="61" cy="63" rx="5" ry="7"/></g><g fill="#fff"><circle cx="41" cy="60" r="2"/><circle cx="63" cy="60" r="2"/></g><g fill="#ff8fab"><circle cx="31" cy="72" r="4"/><circle cx="69" cy="72" r="4"/></g><path d="M45 74q5 5 10 0" fill="none" stroke="#2a1638" stroke-width="2.5" stroke-linecap="round"/></svg>');
+const faceImg=el('img',{id:'faceImg',alt:'Foto do perfil'}),faceName=el('span'),lapis=el('button',{type:'button',className:'lapis',innerHTML:'<svg viewBox="0 0 24 24" width="14" height="14" fill="#fff" aria-hidden="true"><path d="M3 17.25V21h3.75L17.8 9.94l-3.75-3.75zM20.7 7.04a1 1 0 0 0 0-1.41l-2.33-2.33a1 1 0 0 0-1.41 0l-1.83 1.83 3.75 3.75z"/></svg>',ariaLabel:'Editar perfil',onclick:()=>editProfile()}),faceBox=el('div',{id:'face'},faceImg,el('div',{className:'nome'},faceName,lapis));
+function face(){const c=channels[uid]||{};faceImg.src=c.avatar?src(c.avatar):chibi;faceName.textContent=arroba(c.name||'meucanal')}
+face();
+let visitor=false;
+const need=f=>()=>visitor?msg('Visitantes só assistem. Recarregue e entre com sua conta.'):uid?f():msg('Entre na sua conta e abra o site publicado para usar isto.');
+let loaded=false;
+function entra(n){
+ const b=$('#eConta');if(!b)return;
+ if(!loaded&&n<20){b.disabled=true;b.textContent='Conectando…';return setTimeout(()=>entra(n+1),500)}
+ $('#entrada').remove();
+ if(!loaded)return msg('Não consegui conectar sua conta. Confira se você está conectado e recarregue a página.');
+ if(channels[uid]?.name){profile();msg('Você já tem conta. Para mudar os dados, toque no lápis.')}else{editProfile();msg('Crie sua conta: escolha o nome do canal e toque em Salvar.')}
+}
+$('#eConta').onclick=()=>{delete prefs.saiu;try{localStorage.prefs=JSON.stringify(prefs)}catch{}entra(0)};
+$('#eVis').onclick=()=>{visitor=true;$('#entrada').remove()};
+$('#bUp').onclick=need(upload);function visita(){
+ page='me';msg();
+ const foto=el('div',{innerHTML:'<svg viewBox="0 0 100 100" width="160" height="160" aria-hidden="true"><rect width="100" height="100" rx="24" fill="#8a8a8a"/><circle cx="50" cy="39" r="17" fill="#d6d6d6"/><path d="M18 85q4-25 32-25t32 25z" fill="#d6d6d6"/></svg>'});
+ const b=el('button',{type:'button',className:'pri',textContent:'Criar conta',onclick:()=>{if(!loaded)return msg('Ainda conectando. Confira se você está conectado e tente de novo.');visitor=false;channels[uid]?.name?profile():editProfile()}});
+ view.replaceChildren(el('div',{className:'centro'},foto,el('h2',{textContent:'Inscreva-se'}),el('p',{textContent:'Crie sua conta para postar vídeos, se inscrever em canais e aproveitar todo o conteúdo do VelvetHub.'}),b))
+}
+$('#bMe').onclick=()=>visitor?visita():need(profile)();$('#bCfg').onclick=config;
+$('#home').onclick=$('#bHome').onclick=()=>{msg();$('#q').value='';cat='Tudo';list()};$('#q').oninput=list;
+const icone=d=>'<svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="'+d+'"/></svg>';
+function player(v){
+ v.controls=false;
+ const bt=(nome,fn)=>el('button',{type:'button',ariaLabel:nome,onclick:fn}),toca=()=>v.paused?v.play().catch(()=>{}):v.pause();
+ const p=bt('Tocar ou pausar',toca),s=bt('Som',()=>{v.muted=!v.muted}),r=el('input',{type:'range',min:0,max:1000,value:0,ariaLabel:'Posição do vídeo'}),t=el('span');
+ const hora=x=>Math.floor(x/60)+':'+String(Math.floor(x%60)).padStart(2,'0');
+ const pinta=()=>{p.innerHTML=icone(v.paused?'M8 5v14l11-7z':'M7 5h4v14H7zM13 5h4v14h-4z');s.innerHTML=icone(v.muted?'M3 9v6h4l5 5V4L7 9zm12 0 6 6m0-6-6 6':'M3 9v6h4l5 5V4L7 9zm12-2v10a5 5 0 0 0 0-10z');s.style.opacity=v.muted?.45:1;const d=v.duration||0;r.value=d?v.currentTime/d*1000:0;r.style.setProperty('--p',r.value/10+'%');t.textContent=hora(v.currentTime)+' / '+hora(d)};
+ r.oninput=()=>{if(v.duration)v.currentTime=r.value/1000*v.duration};
+ for(const n of['play','pause','timeupdate','loadedmetadata','volumechange'])v.addEventListener(n,pinta);
+ v.onclick=toca;
+ const barra=el('div',{className:'barra'},p,r,t,s),caixa=el('div',{className:'player'});
+ const cheia=()=>{if(document.fullscreenElement)return document.exitFullscreen();if(caixa.classList.contains('cheio'))return caixa.classList.remove('cheio');const simula=()=>caixa.classList.add('cheio');document.fullscreenEnabled?caixa.requestFullscreen().catch(simula):simula()};
+ barra.append(el('button',{type:'button',ariaLabel:'Tela cheia',innerHTML:icone('M4 4h6v2H6v4H4zm10 0h6v6h-2V6h-4zM4 14h2v4h4v2H4zm14 0h2v6h-6v-2h4z'),onclick:cheia}));
+ v.replaceWith(caixa);caixa.append(v,barra);pinta()
+}
+new MutationObserver(()=>{const v=view.querySelector(':scope>video.big');if(v)player(v)}).observe(view,{childList:true});
+document.addEventListener('touchstart',()=>{},{passive:true});
+$('#bBack').onclick=()=>{msg();page==='me'&&view.querySelector('form')?profile():list()};
+new MutationObserver(()=>{$('#bBack').hidden=page==='home';for(const[id,p]of[['#bHome','home'],['#bUp','up'],['#bMe','me'],['#bCfg','cfg']])$(id).classList.toggle('atual',page===p)}).observe(view,{childList:true});
+(async()=>{
+ list();
+ firebase.initializeApp(firebaseConfig);
+ const auth=firebase.auth(),st=firebase.storage();
+ db=firebase.firestore();
+ assets={upload:async f=>{const r=st.ref('u/'+uid+'/'+Date.now()+'-'+f.name);await r.put(f);return{id:await r.getDownloadURL()}},delete:u=>st.refFromURL(u).delete()};
+ await new Promise(ok=>{const fim=auth.onAuthStateChanged(u=>{fim();uid=u?.uid;owner=uid===ADMIN_UID;ok()})});
+ $('#eConta').textContent=uid?'Criar conta ou entrar':'Entrar com Google';
+ $('#eConta').onclick=async()=>{try{if(!uid){const r=await auth.signInWithPopup(new firebase.auth.GoogleAuthProvider());uid=r.user.uid;owner=uid===ADMIN_UID}delete prefs.saiu;localStorage.prefs=JSON.stringify(prefs);entra(0)}catch(e){msg('Login falhou: '+e.message)}};
+ db.collection('channels').onSnapshot(s=>{channels={};s.docs.forEach(x=>channels[x.id]=x.data());loaded=true;msg();face();if(page==='home')list();abreLink();if(!prefs.saiu&&channels[uid]?.name)$('#entrada')?.remove()},()=>msg('Erro ao carregar os vídeos.'))
+})();
+</script>
+</body>
+</html>
